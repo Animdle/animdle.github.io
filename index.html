@@ -22,7 +22,7 @@ button{border:0;background:var(--accent);color:#101116;padding:11px 16px;font-we
 .lives{font-size:1.1rem;letter-spacing:1px;font-weight:900}.hintbox{margin-top:12px;padding:12px 14px;border:1px solid #e7c46a;border-radius:12px;background:#3b3018;color:#ffe7a0;font-weight:750}.confetti-piece{position:fixed;top:-22px;width:11px;height:16px;z-index:2147483647;pointer-events:none;opacity:1;will-change:transform,opacity;animation:confetti-fall var(--fall,3s) ease-in forwards;transform:rotate(var(--spin,0deg))}@keyframes confetti-fall{0%{opacity:1}100%{transform:translate3d(var(--drift,0px),110vh,0) rotate(900deg);opacity:.95}}
 .tablewrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:separate;border-spacing:0;min-width:730px}th,td{text-align:center;padding:11px 9px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:.86rem}th{background:#383b42;color:#f0f2f6;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;position:sticky;top:0}td:first-child,th:first-child{text-align:left;min-width:145px}tr:last-child td{border-bottom:0}th:last-child,td:last-child{border-right:0}.cell{font-weight:900;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:76px;padding:9px 10px;transition:filter .2s}.good{background:#00d982;color:#062318;border:1px solid #36e9a2}.bad{background:#e44760;color:#fff;border:1px solid #f47b8d}.neutral{background:#30384a;color:#d0d7e5;border:1px solid #4b5870}.arrow{font-size:1.05rem;line-height:1;flex:none}.exact{font-size:.7rem;display:block;font-weight:600;opacity:.9}.result{padding:12px;border-radius:12px;margin-top:14px;font-weight:750}.result.win{background:var(--greenbg);color:#9af2c5;border:1px solid #267b59}.result.lose{background:var(--redbg);color:#ffb3be;border:1px solid #8e3c50}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.8rem;margin-top:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.hidden{display:none!important}.foot{color:#75829a;text-align:center;font-size:.78rem;margin-top:24px}
 @media(max-width:620px){h1{margin-top:clamp(150px,27svh,250px)}.card{padding:15px}.submitrow{flex-direction:column}.submitrow button{width:100%}}
-.sc-player{display:none;margin-top:12px;height:166px;border-radius:10px;overflow:hidden;background:#f2f2f2}.sc-player.on{display:block}.sc-player iframe{display:block;width:100%;height:100%;border:0}.music-card{border-color:#4a5364}#musicStatus a{color:var(--accent2)}.music-library{margin-top:12px;border-top:1px solid #3b4352;padding-top:10px}.music-library summary{cursor:pointer;font-size:12px;color:var(--accent2);font-weight:700}.music-library ul{margin:8px 0 0;padding-left:18px;max-height:150px;overflow:auto}.music-library li{font-size:12px;color:var(--muted);padding:2px 0}.music-controls{display:flex;align-items:center;gap:12px;margin-top:14px}.music-controls label,.music-controls span{font-size:12px;color:var(--muted)}.music-controls input{flex:1;accent-color:var(--accent);min-width:80px}.music-card #musicToggle{min-width:112px}
+.music-card{border-color:#4a5364}.music-controls{display:flex;align-items:center;gap:12px;margin-top:14px}.music-controls label,.music-controls span{font-size:12px;color:var(--muted)}.music-controls input{flex:1;accent-color:var(--accent);min-width:80px}.music-card #musicToggle{min-width:112px}
 /* Subtle seasonal overlay: light snow and a slim evergreen holiday frame. */
 #holidaySnow{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
 #holidaySnow i{position:absolute;top:-12px;width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.78);box-shadow:0 0 4px rgba(220,240,255,.42);animation:snow-drift var(--snow-time,15s) linear infinite;animation-delay:var(--snow-delay,0s)}
@@ -36,7 +36,7 @@ button{border:0;background:var(--accent);color:#101116;padding:11px 16px;font-we
 @media(prefers-reduced-motion:reduce){#holidaySnow i{animation:none;opacity:.35;top:12%}}
 
 
-.music-card{border-color:#4a5364}#musicStatus a{color:var(--accent2)}.music-library{margin-top:12px;border-top:1px solid #3b4352;padding-top:10px}.music-library summary{cursor:pointer;font-size:12px;color:var(--accent2);font-weight:700}.music-library ul{margin:8px 0 0;padding-left:18px;max-height:150px;overflow:auto}.music-library li{font-size:12px;color:var(--muted);padding:2px 0}.music-controls{display:flex;align-items:center;gap:12px;margin-top:14px}.music-controls label,.music-controls span{font-size:12px;color:var(--muted)}.music-controls input{flex:1;accent-color:var(--accent);min-width:80px}.music-card #musicToggle{min-width:112px}
+.music-card{border-color:#4a5364}.music-controls{display:flex;align-items:center;gap:12px;margin-top:14px}.music-controls label,.music-controls span{font-size:12px;color:var(--muted)}.music-controls input{flex:1;accent-color:var(--accent);min-width:80px}.music-card #musicToggle{min-width:112px}
 
 
 /* Keep text outside the cards readable over bright wallpapers. */
@@ -90,7 +90,7 @@ button{border:0;background:var(--accent);color:#101116;padding:11px 16px;font-we
 <div id="holidaySnow" aria-hidden="true"></div>
 <div id="holidayFrame" aria-hidden="true"><span class="holiday-corner tl">✦</span><span class="holiday-corner tr">✦</span><span class="holiday-corner bl">✦</span><span class="holiday-corner br">✦</span></div>
 <section id="homeScreen" aria-label="Choose an anime series">
- <div class="home-top"><div class="home-brand">✦ <span>A</span><span>N</span><span>I</span><span>M</span><span>D</span><span>L</span><span>E</span></div><div class="home-audio"><span class="pill">🎄 CHRISTMAS EDITION</span><button id="homeSettingsButton" class="home-settings-button" type="button" aria-expanded="false" aria-controls="homeSettingsPanel">⚙ Settings</button><div id="homeSettingsPanel" class="home-settings-panel" role="group" aria-label="Game settings"><div class="eyebrow">Game settings</div><label class="settings-option" for="snowSetting"><span>Snow effect</span><input id="snowSetting" type="checkbox" checked></label><label class="settings-option" for="heightUnitSetting"><span>Height units</span><select id="heightUnitSetting"><option value="ft">Feet &amp; inches</option><option value="cm">Centimeters (cm)</option></select></label></div><button id="homeVolumeButton" class="home-volume-button" type="button" aria-expanded="false" aria-controls="homeVolumePanel" title="Open music volume controls"><span class="volume-icon" id="homeVolumeIcon" aria-hidden="true">🔊</span><span>Sound</span></button><div id="homeVolumePanel" class="home-volume-panel" role="group" aria-label="Background music volume"><div class="eyebrow" style="margin-bottom:9px">Background music</div><div class="volume-row"><input id="homeMusicVolume" type="range" min="0" max="100" value="28" aria-label="Background music volume"><span id="homeMusicVolumeValue" class="volume-value">28%</span></div><button id="homeMuteButton" class="home-mute-button secondary" type="button" aria-pressed="false">Mute music</button></div></div></div>
+ <div class="home-top"><div class="home-brand">✦ <span>A</span><span>N</span><span>I</span><span>M</span><span>D</span><span>L</span><span>E</span></div><div class="home-audio"><span class="pill">🎄 CHRISTMAS EDITION</span><button id="homeSettingsButton" class="home-settings-button" type="button" aria-expanded="false" aria-controls="homeSettingsPanel">⚙ Settings</button><div id="homeSettingsPanel" class="home-settings-panel" role="group" aria-label="Game settings"><div class="eyebrow">Game settings</div><label class="settings-option" for="snowSetting"><span>Snow effect</span><input id="snowSetting" type="checkbox" checked></label><label class="settings-option" for="heightUnitSetting"><span>Height units</span><select id="heightUnitSetting"><option value="ft">Feet &amp; inches</option><option value="cm">Centimeters (cm)</option></select></label></div><button id="homeVolumeButton" class="home-volume-button" type="button" aria-expanded="false" aria-controls="homeVolumePanel" title="Open music volume controls"><span class="volume-icon" id="homeVolumeIcon" aria-hidden="true">🔊</span><span>Sound</span></button><div id="homeVolumePanel" class="home-volume-panel" role="group" aria-label="Background music volume"><div class="eyebrow" style="margin-bottom:9px">Background music</div><div class="volume-row"><input id="homeMusicVolume" type="range" min="0" max="100" value="40" aria-label="Background music volume"><span id="homeMusicVolumeValue" class="volume-value">40%</span></div><button id="homeMuteButton" class="home-mute-button secondary" type="button" aria-pressed="false">Mute music</button></div></div></div>
  <div class="home-intro"><div class="today-date"></div><h1>Choose your anime.</h1><p>Pick a series to enter its character guessing game. Every show has its own roster and mystery character.</p></div>
  <div class="home-grid" id="homeShowGrid"></div>
 <div class="coming-soon">Mediatok version coming soon</div>
@@ -110,17 +110,14 @@ button{border:0;background:var(--accent);color:#101116;padding:11px 16px;font-we
 
  <section class="card music-card">
   <div class="row">
-   <div><div class="eyebrow">Background soundtrack</div><strong id="musicTrackName">Anime-inspired lo-fi</strong></div>
+   <div><div class="eyebrow">Music</div><strong>Animdle theme</strong></div>
    <button id="musicToggle" class="secondary" type="button" aria-pressed="false">▶ Play music</button>
   </div>
   <div class="music-controls">
    <label for="musicVolume">Volume</label>
-   <input id="musicVolume" type="range" min="0" max="100" value="28" aria-label="Music volume">
-   <span id="musicVolumeValue">28%</span>
+   <input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="Music volume">
+   <span id="musicVolumeValue">40%</span>
   </div>
-  <div class="sc-player" id="scPlayer"></div>
-  <div class="help" id="musicStatus">Each series gets its own original lo-fi instrumental. No video embeds; your browser may require one click before audio can start.</div>
-  <details class="music-library"><summary>More lo-fi tracks for this anime</summary><ul id="musicTrackList"><li>Track references will appear here.</li></ul></details>
  </section>
 
  <section class="card">
@@ -5007,274 +5004,35 @@ function resetRound(){
  $("characterInput").disabled=false;$("characterInput").value="";$("submitGuess").disabled=true;$("giveUp").disabled=false;$("suggestions").classList.remove("open");
  roundLabel();
 }
-let musicContext=null,musicMaster=null;
-// Expanded anime-specific lo-fi discovery catalog. These are track references, not embedded recordings.
-// The CrispyDonut description states streaming/video permission for its mix; other releases remain
-// reference-only unless their individual artists grant reuse permission.
-const animeTrackCatalog={"Terraria":["Overworld Day (chillstep) — Kuudray","Overworld Day (ambient) — Wilhelm Lyons"],"Overwatch":["Victory Theme (lo-fi) — Cadred","lofi chill / gaming beats, Overwatch vibes — Overwatch Esports","Sigma's Theme (lo-fi) — SageNine Music"],"Rainbow Six Siege":["POSTMATCH (full album) — Ubisoft Music / Kill Miami"],"That Time I Got Reincarnated as a Slime":["Nameless Story (piano) — SLSMusic"],"The Rising of the Shield Hero":["RISE — Anime Beat","RISE — NEET LOFI","RISE (lo-fi rap remix) — Anime Music Remaker"],"High School DxD":["Trip -innocent of D- (English cover) — Indie-Topia"],"Monogatari":["Renai Circulation — luvbyrd","Renai Circulation — rinov","Renai Circulation — Rencie"],"Oregairu":["Yukitoki — Lionel Vera / XPRESSO MUSIC","Harumodoki — Lionel Vera / Kioshi","Oregairu but it's lofi (Full EP) — Lionel Vera"],
- "Mushoku Tensei":["Tabibito no Uta — original theme reference","Mezame no Uta — original theme reference"],
- "Re:Zero":["Redo — opening theme reference","Stay Alive — ending theme reference"],
- "Sword Art Online":["Crossing Field — Nemu / LlamaLoops","Gracefully — Shimu. / Sakura"],
- "Tokyo Ghoul":["unravel — kijugo (CrispyDonut mix)","Das Zweite Kapitel — Kayou."],
- "Hunter x Hunter":["Departure — kijugo (CrispyDonut mix)","Hunter x Hunter — MelodramatiK"],
- "Attack on Titan":["Call of Silence — kenma (CrispyDonut mix)","T-KT — Kayou.","Red Swan — PelleK / Nemu","Utsukushiki Zankoku na Sekai — PelleK","The Rumbling — Nemu","Akuma no Ko — Nemu / LlamaLoops","Under the Tree — Nemu","Counterattack Mankind — Palademix"],
- "The Promised Neverland":["Isabella's Lullaby — kijugo (CrispyDonut mix)","Isabella's Lullaby — kisa / LlamaLoops"],
- "One Punch Man":["Saitama — kijugo (CrispyDonut mix)","Saitama's Theme (Ballad Version) — Yume.Play / LlamaLoops"],
- "Bleach":["Uso — kijugo (CrispyDonut mix)","Never Meant To Belong — Kayou.","Will of the Heart — Kayou.","Here To Stay — Kayou. / Xoic3s","Alones — kenjun"],
- "Banana Fish":["Prayer X — kijugo (CrispyDonut mix)"],
- "Tokyo Revengers":["Cry Baby — kijugo (CrispyDonut mix)","Cry Baby — Xoic3s / LlamaLoops","White Noise — Nemu"],
- "Demon Slayer":["Homura — yukinchi (CrispyDonut mix)","Tanjiro no Uta — kijugo (CrispyDonut mix)","Brace Up and Run! — Kayou.","Gurenge — Nemu","Fallen Hero — Shimu. / Sakura","Zankyou Sanka — Shimu. / Sakura","Mugen — kisa / Kayou."],
- "Jujutsu Kaisen":["Kaikai Kitan — kijugo (CrispyDonut mix)","Lost in Paradise — kijugo (CrispyDonut mix)","Kaikai Kitan — Nemu","VIVID VICE — Nemu","Give it Back — dj-Jo","Akari — kotatsu / KataNas"],
- "One Piece":["Overtaken — kato (CrispyDonut mix)","Sign of Friendship — Kayou.","Bink's Sake — Shimu. / Sakura","We Are! — kurochuu","Memories — amigo","New Genesis — Fall Colors","Nami — kenjun"],
- "My Hero Academia":["Polaris — kijugo (CrispyDonut mix)","You Say Run — palademix (CrispyDonut mix)","The Day — Otaku / LoFi Waiter"],
- "Fire Force":["Spark Again — yukinchi (CrispyDonut mix)","Inferno — Nemu","Veil — subzeroow"],
- "Anohana":["Secret Base — kijugo (CrispyDonut mix)"],
- "Haikyu!!":["Fly High — kijugo (CrispyDonut mix)"],
- "Neon Genesis Evangelion":["A Cruel Angel's Thesis — kijugo (CrispyDonut mix)","A Cruel Angel's Thesis — Nemu / LlamaLoops"],
- "Naruto":["Blue Bird — dj-Jo / Nemu","Itachi Theme (Senya) — Kayou.","Guren — Kayou.","Alone — Kayou.","Light of a Firefly — Kayou.","Homecoming — Kayou.","Sadness and Sorrow — Kayou. / Nemu","Moshimo — PelleK","Hotaru No Hikari — Nemu","Haruka Kanata — Kayou Beats","Sign — Otaku / LoFi Waiter","Despair — Shimu. / Sakura","Naruto Main Theme — Minijau"],
- "Steins;Gate":["Believe Me — Kayou.","Hacking to the Gate — Lofi Bliss / Otaku & LoFi Waiter"],
- "Code Geass":["Colors — dj-Jo","Mosaic Kakera — Lofi Bliss"],
- "Dr. Stone":["Sangenshoku — Shimu. / Sakura","Stone World — Palademix","Good Morning World — Yuzolein Lofi / LlamaLoops"],
- "Dragon Ball":["Dragon Soul (Dragon Ball Z Kai) — Lionel Vera / Kayou Beats"],
- "JoJo's Bizarre Adventure":["Weather Report Theme — Streamy Cat","Giorno's Theme — Jaydensmusic","il vento d'oro / Giorno's Theme — GINZA Midnight","Bloody Stream — GINZA Midnight","Stardust Crusaders / Jotaro's Theme — GINZA Midnight","Stone Ocean — GINZA Midnight"],
- "Chainsaw Man":["Kick Back — Nemu / PelleK","Chainsaw Blood — Palademix"],
- "Berserk":["No clearly verified anime-specific lo-fi track found in the sources checked."],
- "Your Lie in April":["Again — Kayou.","Friend A — Kayou.","Hikaru Nara — kijugo (CrispyDonut mix) / dj-Jo"],
- "Black Clover":["Black Rover — Shimu. / Sakura"],
- "Fairy Tail":["Dragonforce — joripu. / LlamaLoops"],
- "Fullmetal Alchemist: Brotherhood":["Again — Nemu"],
- "Death Note":["L's Theme — Kayou.","The WORLD — Nemu"],
- "Mob Psycho 100":["1 — PelleK"],
- "Vinland Saga":["MUKANJYO — Nemu"],
- "Cyberpunk: Edgerunners":["I Really Want to Stay at Your House — Nemu"],
- "Spy x Family":["Comedy — Nemu","Kigeki — Palademix / LlamaLoops"],
- "Suzume":["Suzume — PelleK / Nemu"],
- "Your Name":["Sparkle — Nemu","Mitsuha's Theme — Palademix"],
- "Cowboy Bebop":["Tank! — Otaku / LoFi Waiter"],
- "Sword Art Online":["Crossing Field — Nemu / LlamaLoops","Gracefully — Shimu. / Sakura"],
- "Inuyasha":["Futari No Kimochi — Kayou.","Fukai Mori — Jembei / LlamaLoops"],
- "Clannad":["Roaring Tides — Kayou.","Snowfield — Kayou.","Shining In The Sky — Kayou."],
- "Violet Evergarden":["Across the Violet Sky — Kayou.","Never Coming Back — elevan. / LlamaLoops"]
-};
-
-// ---------- The game's own music ----------
-// One original lo-fi track per show, composed and played by the game itself: nothing to download,
-// so nothing to block. Each line is mood, speed, key (semitones from A) and lead instrument.
-const showMusic={"Terraria":["sunny",86,0,"pluck"],"Overwatch":["heroic",82,2,"bell"],"Rainbow Six Siege":["dark",76,-2,"piano"],"That Time I Got Reincarnated as a Slime":["sunny",80,1,"bell"],"The Rising of the Shield Hero":["epic",80,0,"flute"],"High School DxD":["heroic",84,-3,"organ"],"Monogatari":["cool",80,2,"piano"],"Oregairu":["romantic",74,0,"piano"],
- "Attack on Titan":["epic",74,-2,"strings"],"Berserk":["dark",66,-5,"strings"],"Black Clover":["heroic",86,2,"pluck"],"Bleach":["cool",84,0,"pluck"],
- "Chainsaw Man":["dark",88,-4,"organ"],"Code Geass":["epic",78,1,"piano"],"Dandadan":["cool",90,3,"organ"],"Death Note":["dark",72,-3,"piano"],
- "Demon Slayer":["japanese",76,0,"koto"],"Dr. Stone":["sunny",82,3,"bell"],"Dragon Ball":["heroic",88,5,"organ"],"Fairy Tail":["heroic",84,3,"flute"],
- "Frieren: Beyond Journey's End":["gentle",68,2,"flute"],"Fullmetal Alchemist: Brotherhood":["epic",80,-1,"piano"],"Haikyu!!":["sunny",88,2,"pluck"],"Hunter x Hunter":["sunny",84,0,"flute"],
- "JoJo's Bizarre Adventure":["cool",86,-2,"organ"],"Jujutsu Kaisen":["cool",80,-4,"bell"],"Kaguya-sama: Love Is War":["romantic",78,4,"piano"],"Mob Psycho 100":["cool",82,1,"bell"],
- "Mushoku Tensei":["gentle",72,-2,"flute"],"My Hero Academia":["heroic",86,0,"piano"],"Naruto":["japanese",82,2,"flute"],"Neon Genesis Evangelion":["romantic",76,-3,"strings"],
- "One Piece":["sunny",86,5,"koto"],"Re:Zero":["romantic",72,-1,"bell"],"Steins;Gate":["dark",74,2,"bell"],"Sword Art Online":["epic",78,3,"bell"],
- "The Promised Neverland":["gentle",70,-4,"musicbox"],"The Seven Deadly Sins":["heroic",80,-2,"koto"],"Tokyo Ghoul":["dark",70,1,"piano"],"Vinland Saga":["epic",68,-4,"flute"]
-};
-// Chords are [semitones above the key, chord shape]; each mood has a main part and a bridge.
-const chordShapes={m7:[0,3,7,10],m9:[0,3,7,10,14],M7:[0,4,7,11],M9:[0,4,7,11,14],d7:[0,4,7,10],s:[0,5,7,10],m6:[0,3,7,9]};
-const musicMoods={
- dark:{scale:[0,2,3,5,7,8,10],a:[[0,"m9"],[8,"M7"],[5,"m7"],[7,"m7"]],b:[[5,"m9"],[0,"m7"],[8,"M7"],[7,"d7"]]},
- epic:{scale:[0,2,3,5,7,8,10],a:[[0,"m7"],[8,"M9"],[3,"M7"],[10,"d7"]],b:[[8,"M7"],[10,"d7"],[0,"m9"],[0,"m7"]]},
- heroic:{scale:[0,2,4,5,7,9,11],a:[[5,"M7"],[7,"d7"],[4,"m7"],[9,"m7"]],b:[[2,"m9"],[7,"d7"],[0,"M9"],[9,"m7"]]},
- cool:{scale:[0,2,3,5,7,9,10],a:[[0,"m9"],[5,"d7"],[0,"m7"],[3,"M7"]],b:[[8,"M7"],[7,"m7"],[5,"m9"],[7,"d7"]]},
- sunny:{scale:[0,2,4,7,9],a:[[0,"M9"],[9,"m7"],[2,"m9"],[7,"d7"]],b:[[5,"M7"],[4,"m7"],[2,"m7"],[7,"s"]]},
- gentle:{scale:[0,2,4,7,9],a:[[0,"M9"],[4,"m7"],[5,"M7"],[5,"m6"]],b:[[9,"m9"],[5,"M7"],[0,"M7"],[7,"s"]]},
- romantic:{scale:[0,2,4,5,7,9,11],a:[[2,"m9"],[7,"d7"],[0,"M9"],[9,"m7"]],b:[[5,"M9"],[5,"m6"],[4,"m7"],[9,"d7"]]},
- japanese:{scale:[0,2,3,7,8],a:[[0,"m7"],[8,"M7"],[10,"d7"],[0,"m9"]],b:[[5,"m7"],[7,"m7"],[8,"M7"],[7,"m7"]]}
-};
-function seededRandom(text){let n=2166136261;for(const c of text)n=Math.imul(n^c.charCodeAt(0),16777619);return()=>{n=Math.imul(n^n>>>15,2246822507)+0x6D2B79F5|0;let t=Math.imul(n^n>>>13,3266489909);return((t^t>>>16)>>>0)/4294967296;};}
-const leadSounds={ // [wave, overtone, overtone level, fade seconds, attack seconds, brightness]
- piano:["tri",2,.3,1.3,.006,2600],bell:["sin",3.01,.32,1.8,.004,5000],musicbox:["sin",4,.35,1.1,.003,6000],pluck:["tri",2,.4,.55,.003,2400],
- koto:["saw",2,.2,.75,.003,2300],flute:["sin",2,.14,1,.06,2400],strings:["saw",1.004,.8,1.6,.12,1500],organ:["sin",2,.5,.8,.01,2400]
-};
-// Writes a whole loop sample by sample, so it repeats without gaps, even in a background tab.
-// Takes about a second and pauses between bars so the game never freezes.
-async function composeTrack(show){
- const [moodName,bpm,key,lead]=showMusic[show]||["gentle",76,0,"piano"],mood=musicMoods[moodName],rnd=seededRandom(show),pick=a=>a[Math.floor(rnd()*a.length)];
- const rate=32000,beat=60/bpm,bar=beat*4,bars=24,size=Math.round(bars*bar*rate),L=new Float32Array(size),R=new Float32Array(size),send=new Float32Array(size);
- const hz=n=>220*Math.pow(2,(key+n)/12),swing=beat*(.06+rnd()*.05),TAU=Math.PI*2;
- const waves={sin:x=>Math.sin(x*TAU),tri:x=>1-4*Math.abs(x-.5),saw:x=>(2*x-1)*.6};
- // Anything ringing past the end wraps to the start, which is what makes the loop seamless.
- function note(freq,t,peak,[wave,over,level,fade,attack,bright],pan=0,wet=.5,dur=1){
-  const f=waves[wave],len=Math.floor((attack+fade*dur*1.15)*rate),d=freq*(1+(rnd()-.5)*.004)/rate,rise=attack*rate,fall=Math.exp(-5.2/(fade*dur*rate)),l=Math.cos((pan+1)*Math.PI/4)*1.2,r=Math.sin((pan+1)*Math.PI/4)*1.2;
-  let x=0,y=0,e=1,z=0,at=((Math.floor(t*rate)%size)+size)%size,cut=1-Math.exp(-TAU*bright*1.4/rate);const cutFall=Math.exp(-.9/(fade*dur*rate)),end=Math.min(400,len);
-  for(let i=0;i<len;i++){
-   x+=d;if(x>=1)x-=1;y+=d*over;if(y>=1)y-=1;
-   let v=f(x)+level*Math.sin(y*TAU);
-   z+=cut*(v-z);cut*=cutFall;
-   let a=i<rise?i/rise:(e*=fall);if(i>len-end)a*=(len-i)/end;
-   v=z*a*peak;L[at]+=v*l;R[at]+=v*r;send[at]+=v*wet;if(++at===size)at=0;
-  }
+// ---------- Music: one song everywhere, on the home screen and in every show ----------
+// Browsers only allow sound after a tap or key press, so it starts on the first one.
+const THEME_SONG="animdle-theme.mp3";
+const musicPref=(key,value)=>{try{if(value===undefined)return localStorage.getItem(key);localStorage.setItem(key,value);}catch(e){return null;}};
+let musicOn=false,musicWanted=musicPref("animdleMusic")!=="off",themeAudio=null,themeTurn=0;
+function themePlayer(){
+ if(!themeAudio){
+  let src=THEME_SONG;
+  if(src.startsWith("data:"))src=URL.createObjectURL(new Blob([Uint8Array.from(atob(src.split(",")[1]),c=>c.charCodeAt(0))],{type:"audio/mpeg"}));
+  themeAudio=new Audio(src);themeAudio.loop=true;themeAudio.preload="auto";
  }
- // Noise through a band: snares, hats, crackle.
- function hit(t,peak,fade,low,high,wet=.08){
-  const len=Math.floor(fade*1.4*rate),fall=Math.exp(-5/(fade*rate)),a=1-Math.exp(-TAU*high/rate),b=1-Math.exp(-TAU*low/rate);let p=0,q=0,e=peak,at=Math.floor(t*rate)%size;
-  for(let i=0;i<len;i++){const n=Math.random()*2-1;p+=a*(n-p);q+=b*(p-q);const v=(p-q)*e;e*=fall;L[at]+=v;R[at]+=v;send[at]+=v*wet;if(++at===size)at=0;}
- }
- function kick(t,peak){let x=0,at=Math.floor(t*rate)%size;const len=.3*rate;for(let i=0;i<len;i++){const s=i/rate;x+=(48+90*Math.exp(-s*38))/rate;const v=Math.sin(x*TAU)*peak*Math.exp(-s*13)*Math.min(1,i/60);L[at]+=v;R[at]+=v;if(++at===size)at=0;}}
- const keys=["tri",2,.28,2.4,.01,1900],bass=["tri",2,.2,1.1,.012,520];
- // A short tune made up for this show: phrase, answer, phrase, ending.
- const step=()=>pick([-2,-1,-1,1,1,2]),rhythms=[[0,1.5,2.5],[0,1,1.5,3],[.5,1.5,2,3],[0,.5,2],[1,1.5,2.5,3.5],[0,2,3]],N=mood.scale.length;
- const phrase=()=>{let a=Math.floor(rnd()*N);return pick(rhythms).map(w=>{a=Math.max(-2,Math.min(N+3,a+step()));return[w,a];});};
- const p1=phrase(),p2=phrase(),p3=phrase(),b1=phrase(),b2=phrase(),tuneA=[p1,p2,p1,p3],tuneB=[b1,b1.map(([w,a])=>[w,a+1]),b2,p3];
- const kickAt=pick([[0,2.5],[0,1.75,2.5],[0,2.25],[0,.75,2.5]]),loud=lead==="strings"?.075:.12;
- for(let b=0;b<bars;b++){
-  const bridge=b>=8&&b<16,chords=bridge?mood.b:mood.a,[root,shape]=chords[b%4],t=b*bar,drums=b>=2&&b%8!==7,low=root>6?root-12:root,deep=low>0?low-24:low-12;
-  [0,b%2?2.5:null].forEach((w,k)=>{if(w!==null)chordShapes[shape].forEach((n,i)=>note(hz(low+n),t+w*beat+i*.018+rnd()*.01,k?.06:.09,keys,(i-1.5)*.22,.4,k?.6:1));});
-  [[0,1.2],[2.5,.6],...(b%4===3?[[3.5,.4]]:[])].forEach(([w,d],i)=>note(hz(i===2?deep+7:deep),t+w*beat,.17,bass,0,.02,d));
-  if(drums){
-   kickAt.forEach(w=>kick(t+w*beat,.3));
-   [1,3].forEach(w=>{const a=t+w*beat+.012;hit(a,.34,.15,700,3800,.2);hit(a,.1,.08,4000,12000);});
-   for(let e=0;e<8;e++)hit(t+e*beat/2+(e%2?swing:0),(e%2?.045:.075)*(.7+rnd()*.5),e===7&&b%2?.16:.04,6000,14000);
-  }else if(b%8===7)hit(t+3*beat,.22,.3,600,3000,.3);
-  if(b>=2&&b!==16&&b!==17)(bridge?tuneB:tuneA)[b%4].forEach(([w,a])=>{
-   const n=mood.scale[((a%N)+N)%N]+12*Math.floor(a/N)+12,on=t+w*beat+(w%1?swing:0)+rnd()*.012;
-   note(hz(n),on,loud,leadSounds[lead],.12,.7);note(hz(n),on+beat*.75,loud*.26,leadSounds[lead],-.4,.8); // soft echo
-  });
-  if(b%2)await new Promise(r=>setTimeout(r));
- }
- // Small room: four echoes that fade into each other. Run twice so the end carries into the start.
- const taps=[1187,1423,1601,1873].map(n=>({b:new Float32Array(n),i:0,z:0}));
- for(let pass=0;pass<2;pass++)for(let i=pass?0:Math.max(0,size-rate*3);i<size;i++){
-  let l=0,r=0;taps.forEach((d,k)=>{const o=d.b[d.i];d.z+=.45*(o-d.z);d.b[d.i]=send[i]+d.z*.78;if(++d.i===d.b.length)d.i=0;k%2?r+=o:l+=o;});
-  if(pass){L[i]+=l*.13;R[i]+=r*.13;}
- }
- // Vinyl: steady hiss, random crackle, and a gentle roll-off of the top end.
- for(let t=0;t<bars*bar-.1;t+=.08+rnd()*.45)hit(t,.03+rnd()*.07,.004,2500,12000,0);
- let l=0,r=0,h=0,peak=0;
- for(let i=size-64;i<size;i++){l+=.72*(L[i]-l);r+=.72*(R[i]-r);} // start the filter where the end leaves off
- for(let i=0;i<size;i++){h+=.4*((Math.random()*2-1)*.012-h);l+=.72*(L[i]+h-l);r+=.72*(R[i]+h-r);L[i]=Math.tanh(l*1.5);R[i]=Math.tanh(r*1.5);peak=Math.max(peak,Math.abs(L[i]),Math.abs(R[i]));}
- const loop=new AudioBuffer({numberOfChannels:2,length:size,sampleRate:rate});for(let i=0;i<size;i++){L[i]*=.85/peak;R[i]*=.85/peak;}
- loop.copyToChannel(L,0);loop.copyToChannel(R,1);return loop;
+ setThemeVolume(musicLevel());themeContext?.resume();return themeAudio;
 }
-// Have your own audio file for a show? Put it next to the game and add a line:
-// "Bleach":"music/bleach.mp3"
-const ownSongs={
-};
-// SoundCloud songs, played through SoundCloud's own player. Add one per show: "Show name":"link".
-// If SoundCloud is blocked or the song is taken down, the show's built-in track plays instead.
-const soundCloudSongs={
- "Bleach":"https://soundcloud.com/user-734270165/bleach-opening-1-aterisk-high-quality"
-};
-let musicOn=false,musicRequest=0,trackNode=null,ownAudio=null;
-let scWidget=null,scReady=false,scState="",scApi=null; // scState: "", loading, playing, press, failed
-function loadSoundCloud(){
- if(!scApi)scApi=new Promise((done,fail)=>{const tag=document.createElement("script");tag.src="https://w.soundcloud.com/player/api.js";tag.onload=()=>window.SC?.Widget?done():fail(new Error("SoundCloud blocked"));tag.onerror=()=>{scApi=null;fail(new Error("SoundCloud blocked"));};document.head.append(tag);});
- return scApi;
-}
-function closeSoundCloud(){scWidget=null;scReady=false;const box=document.getElementById("scPlayer");box.replaceChildren();box.classList.remove("on");}
-// Resolves true once SoundCloud's player is up, or false if it can't be used here.
-function playSoundCloud(show,request){
- return new Promise(answer=>{
-  const current=()=>request===musicRequest;let settled=false,ended=false,wait=null;
-  const finish=ok=>{if(settled)return;settled=true;clearTimeout(wait);if(current()&&!ok){closeSoundCloud();scState="failed";updateMusicLabel();}answer(ok);};
-  scState="loading";updateMusicLabel();wait=setTimeout(()=>finish(false),9000);
-  loadSoundCloud().then(()=>{
-   if(!current())return finish(false);
-   const frame=document.createElement("iframe"),box=document.getElementById("scPlayer");
-   frame.title=show+" opening on SoundCloud";frame.allow="autoplay; encrypted-media";
-   frame.src="https://w.soundcloud.com/player/?url="+encodeURIComponent(soundCloudSongs[show])+"&auto_play=true&show_comments=false&hide_related=true&show_teaser=false&visual=false";
-   box.replaceChildren(frame);box.classList.add("on");
-   const w=SC.Widget(frame),E=SC.Widget.Events;scWidget=w;
-   w.bind(E.READY,()=>{
-    if(!current())return;scReady=true;w.setVolume(musicLevel()*100);w.play();finish(true);
-    setTimeout(()=>{if(current()&&scState==="loading"){scState="press";setMusicOn(false);updateMusicLabel();}},6000); // browser wants a click on the player itself
-   });
-   w.bind(E.PLAY,()=>{if(!current())return;ended=false;w.setVolume(musicLevel()*100);scState="playing";setMusicOn(true);updateMusicLabel();});
-   w.bind(E.PAUSE,()=>setTimeout(()=>{if(current()&&!ended)w.isPaused(p=>{if(p&&current()&&!ended)setMusicOn(false);});},250));
-   w.bind(E.FINISH,()=>{if(!current())return;ended=true;w.seekTo(0);w.play();}); // loop
-   w.bind(E.ERROR,()=>{if(!current())return;if(settled){closeSoundCloud();scState="failed";updateMusicLabel();playBuiltIn(show,request);}else finish(false);});
-  }).catch(()=>finish(false));
- });
-}
-const composedTracks=new Map();
-function composedTrack(show){
- if(!composedTracks.has(show)){
-  if(composedTracks.size>=3)composedTracks.delete(composedTracks.keys().next().value); // keep memory low
-  composedTracks.set(show,composeTrack(show));
+// iPhones ignore a page's volume setting, so there the song goes through a volume knob of our own.
+let themeContext=null,themeGain=null;
+function setThemeVolume(level){
+ if(!themeAudio)return;themeAudio.muted=level===0;themeAudio.volume=level;
+ if(!themeGain&&level>0&&Math.abs(themeAudio.volume-level)>.01){
+  try{themeContext=new (window.AudioContext||window.webkitAudioContext)();themeGain=themeContext.createGain();themeContext.createMediaElementSource(themeAudio).connect(themeGain);themeGain.connect(themeContext.destination);}catch(e){}
  }
- return composedTracks.get(show);
+ if(themeGain)themeGain.gain.value=level;
 }
 const musicLevel=()=>musicMuted?0:Number(document.getElementById("musicVolume").value)/100;
 function setMusicOn(on){musicOn=on;const b=document.getElementById("musicToggle");b.textContent=on?"Ⅱ Pause music":"▶ Play music";b.setAttribute("aria-pressed",String(on));}
-function silence(){
- musicRequest++;
- if(trackNode){const {source,gain}=trackNode,t=musicContext.currentTime;gain.gain.setTargetAtTime(0,t,.12);source.stop(t+.7);trackNode=null;}
- if(ownAudio){ownAudio.pause();ownAudio=null;}
- closeSoundCloud();scState="";
-}
-async function startMusic(){
- if(scReady&&scWidget){setMusicOn(true);scWidget.play();return;} // carry on from the pause
- silence();setMusicOn(true);const request=musicRequest,show=currentAnime;
- try{
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!musicContext){musicContext=new AC();musicMaster=musicContext.createGain();musicMaster.connect(musicContext.destination);}
-  musicMaster.gain.value=musicLevel();musicContext.resume();
-  if(ownSongs[show]){
-   const audio=new Audio(ownSongs[show]);audio.loop=true;audio.volume=musicLevel();ownAudio=audio;
-   try{await audio.play();return;}catch(e){if(request!==musicRequest)return;ownAudio=null;} // file missing: use the built-in track
-  }
-  if(soundCloudSongs[show]&&document.getElementById("gameScreen").style.display==="block"){if(await playSoundCloud(show,request)||request!==musicRequest)return;}
-  await playBuiltIn(show,request);
- }catch(e){if(request===musicRequest){setMusicOn(false);document.getElementById("musicStatus").textContent="Audio is unavailable in this browser.";}}
-}
-async function playBuiltIn(show,request){
-  const buffer=await composedTrack(show);if(request!==musicRequest)return;
-  const source=musicContext.createBufferSource(),gain=musicContext.createGain(),t=musicContext.currentTime;
-  source.buffer=buffer;source.loop=true;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(1,t+.6);source.connect(gain);gain.connect(musicMaster);source.start();trackNode={source,gain};
-}
-function stopMusic(){if(scReady&&scWidget)scWidget.pause();else silence();setMusicOn(false);}
-// Covers of the real openings, linked for anyone who wants them. "start" is the second to begin at.
-const lofiOpenings={"Terraria":{"id":"VP4UbE2wFEw","song":"Overworld Day","by":"Kuudray","label":"Hear a chill remix of "},"Overwatch":{"id":"JDOOHySL3Xs","song":"Victory Theme","by":"Cadred","label":"Hear a lo-fi cover of the "},"Rainbow Six Siege":{"id":"QFauV9A-PdY","song":"POSTMATCH","by":"Ubisoft Music","label":"Hear the official Siege lo-fi album, "},"That Time I Got Reincarnated as a Slime":{"id":"JPgSHThe-sA","song":"Nameless Story","by":"SLSMusic","style":"piano"},"The Rising of the Shield Hero":{"id":"jk3fGlNRb4k","song":"RISE","by":"Anime Beat"},"High School DxD":{"id":"xeKZgDOR-dQ","song":"Trip -innocent of D-","by":"Indie-Topia"},"Monogatari":{"id":"-WXc8p78ZaE","song":"Renai Circulation","by":"luvbyrd"},"Oregairu":{"id":"pNJ5PShb4x8","song":"Yukitoki","by":"Lionel Vera"},"Attack on Titan": {"id": "Ax97ibk9hls", "song": "Shinzou wo Sasageyo!", "by": "Kayou."},
- "Berserk": {"id": "9fKaD7E1nyw", "song": "Tell Me Why", "by": "anifi"},
- "Black Clover": {"id": "aPiys9vJxuo", "song": "Black Rover", "by": "luvbyrd"},
- "Bleach": {"id": "0qAOl2-LLfc", "song": "Asterisk", "by": "Gbot"},
- "Chainsaw Man": {"id": "-RmI46PEqeU", "song": "Kick Back", "by": "Kijugo"},
- "Code Geass": {"id": "8a049dBGHyc", "song": "Colors", "by": "Ren Avel"},
- "Dandadan": {"id": "--r60k7RboE", "song": "Otonoke", "by": "Mugen lofi"},
- "Death Note": {"id": "uWCRgsn9RMk", "song": "The World", "by": "Otaku"},
- "Demon Slayer": {"id": "8QuodyScaFU", "song": "Gurenge", "by": "Palademix"},
- "Dr. Stone": {"id": "4UbSaraZzVI", "song": "Good Morning World!", "by": "Yuzolein Lofi"},
- "Dragon Ball": {"id": "pBmg7_Ebtho", "song": "Cha-La Head-Cha-La", "by": "Ren Avel"},
- "Fairy Tail": {"id": "2hjdOiGxBx0", "song": "Snow Fairy", "by": "Otaku"},
- "Frieren: Beyond Journey's End": {"id": "J_6cM9tjxo4", "song": "Yuusha", "by": "Kamory"},
- "Fullmetal Alchemist: Brotherhood": {"id": "n33tX0GLeNE", "song": "Again", "by": "Otaku"},
- "Haikyu!!": {"id": "siStnVixtmA", "song": "FLY HIGH!!", "by": "Palademix"},
- "Hunter x Hunter": {"id": "aoFsgrgdOos", "song": "Departure!", "by": "Otaku"},
- "JoJo's Bizarre Adventure": {"id": "pqdgpIlwlVo", "song": "Bloody Stream", "by": "Kijugo"},
- "Jujutsu Kaisen": {"id": "7X-MpeZuaKg", "song": "Kaikai Kitan", "by": "Yuzolein Lofi"},
- "Kaguya-sama: Love Is War": {"id": "qcblbpZ_8sA", "song": "Love Dramatic", "by": "dj-Jo"},
- "Mob Psycho 100": {"id": "ABmwUIDNaqQ", "song": "99", "by": "Peaceful Zone", "start": 451},
- "Mushoku Tensei": {"id": "oYg5xhC2gwE", "song": "Tabibito no Uta", "by": "Anime Pro", "style": "piano"},
- "My Hero Academia": {"id": "26jwPi_NPUA", "song": "Peace Sign", "by": "YoungsterGary"},
- "Naruto": {"id": "XIVKjK500JY", "song": "Blue Bird", "by": "Kijugo"},
- "Neon Genesis Evangelion": {"id": "fu8uH7rognA", "song": "A Cruel Angel's Thesis", "by": "Otaku"},
- "One Piece": {"id": "Tv89-NKWeyo", "song": "We Are!", "by": "kurochuu."},
- "Re:Zero": {"id": "sQz2PhSIO0w", "song": "Paradisus-Paradoxum", "by": "GR33NY"},
- "Steins;Gate": {"id": "FXlUJ26IKn4", "song": "Hacking to the Gate", "by": "Otaku & Lofi Waiter"},
- "Sword Art Online": {"id": "2TayVGOijgE", "song": "Crossing Field", "by": "Otaku"},
- "The Promised Neverland": {"id": "MjIMGFfaj0Q", "song": "Touch Off", "by": "Yuzolein Lofi"},
- "The Seven Deadly Sins": {"id": "G1_yoxboNYc", "song": "Netsujou no Spectrum", "by": "Kijugo"},
- "Tokyo Ghoul": {"id": "mdCDIqOfbPo", "song": "Unravel", "by": "Otaku & Lofi Waiter"},
- "Vinland Saga": {"id": "YKK4wwew9Lg", "song": "Mukanjyo", "by": "WynCBeats"}};
-function updateMusicLabel(){
- const track=lofiOpenings[currentAnime],status=document.getElementById("musicStatus"),list=document.getElementById("musicTrackList");
- document.getElementById("musicTrackName").textContent=currentAnime+" lo-fi";
- if(soundCloudSongs[currentAnime]&&scState!=="failed"){
-  document.getElementById("musicTrackName").textContent=currentAnime+" opening";
-  status.textContent=scState==="loading"?"Loading from SoundCloud…":scState==="press"?"Press the orange play button to start the song.":"Plays through SoundCloud.";
- }else{
- status.textContent=(scState==="failed"?"SoundCloud couldn't load here, so the built-in lo-fi is playing. ":"An original lo-fi track made for this show, built into the game. ");
- if(track){const link=document.createElement("a");link.href="https://www.youtube.com/watch?v="+track.id+(track.start?"&t="+track.start+"s":"");link.target="_blank";link.rel="noopener";link.textContent=(track.label||"Hear a cover of the real opening, ")+track.song;status.append(link," (opens YouTube).");}
- }
- const tracks=animeTrackCatalog[currentAnime]||[];
- list.replaceChildren(...(tracks.length?tracks:["No matching track references found yet."]).map(t=>{const li=document.createElement("li");li.textContent=t;return li;}));
-}
-// Opening another show swaps the track if music was on.
-function switchMusicProfile(){silence();updateMusicLabel();if(musicOn)startMusic();}
-let musicMuted=false,lastMusicVolume=28;
-function applyMusicVolume(raw){const n=Math.max(0,Math.min(100,Number(raw)||0));if(n>0)lastMusicVolume=n;const effective=musicMuted?0:n;const mainVolume=document.getElementById("musicVolume"),homeVolume=document.getElementById("homeMusicVolume"),mainValue=document.getElementById("musicVolumeValue"),homeValue=document.getElementById("homeMusicVolumeValue");[mainVolume,homeVolume].forEach(el=>{if(el)el.value=String(n)});if(mainValue)mainValue.textContent=n+"%";if(homeValue)homeValue.textContent=n+"%";if(musicContext&&musicMaster)musicMaster.gain.setTargetAtTime(effective/100,musicContext.currentTime,.04);if(ownAudio)ownAudio.volume=effective/100;if(scReady&&scWidget)scWidget.setVolume(effective);const icon=document.getElementById("homeVolumeIcon"),mute=document.getElementById("homeMuteButton");if(icon)icon.textContent=musicMuted||n===0?"🔇":n<45?"🔉":"🔊";if(mute){mute.textContent=musicMuted||n===0?"Unmute music":"Mute music";mute.setAttribute("aria-pressed",String(musicMuted||n===0));}}
-function toggleMusicMute(){const current=Number(document.getElementById("musicVolume")?.value||0),currentlyMuted=musicMuted||current===0;musicMuted=!currentlyMuted;if(!musicMuted&&current===0)applyMusicVolume(lastMusicVolume||28);else applyMusicVolume(current||lastMusicVolume||28);}
+async function startMusic(){const turn=++themeTurn;setMusicOn(true);try{await themePlayer().play();}catch(e){if(turn===themeTurn)setMusicOn(false);}}
+function stopMusic(){themeTurn++;if(themeAudio)themeAudio.pause();setMusicOn(false);}
+let musicMuted=false,lastMusicVolume=40;
+function applyMusicVolume(raw){const n=Math.max(0,Math.min(100,Number(raw)||0));if(n>0)lastMusicVolume=n;const effective=musicMuted?0:n;const mainVolume=document.getElementById("musicVolume"),homeVolume=document.getElementById("homeMusicVolume"),mainValue=document.getElementById("musicVolumeValue"),homeValue=document.getElementById("homeMusicVolumeValue");[mainVolume,homeVolume].forEach(el=>{if(el)el.value=String(n)});if(mainValue)mainValue.textContent=n+"%";if(homeValue)homeValue.textContent=n+"%";setThemeVolume(effective/100);const icon=document.getElementById("homeVolumeIcon"),mute=document.getElementById("homeMuteButton");if(icon)icon.textContent=musicMuted||n===0?"🔇":n<45?"🔉":"🔊";if(mute){mute.textContent=musicMuted||n===0?"Unmute music":"Mute music";mute.setAttribute("aria-pressed",String(musicMuted||n===0));}}
+function toggleMusicMute(){const current=Number(document.getElementById("musicVolume")?.value||0),currentlyMuted=musicMuted||current===0;musicMuted=!currentlyMuted;if(!musicMuted&&current===0)applyMusicVolume(lastMusicVolume||40);else applyMusicVolume(current||lastMusicVolume||40);}
 function initHomeSettings(){
  const panel=document.getElementById("homeSettingsPanel"),button=document.getElementById("homeSettingsButton"),snow=document.getElementById("snowSetting"),unit=document.getElementById("heightUnitSetting"),layer=document.getElementById("holidaySnow");
  if(!panel||!button||!snow||!unit||!layer)return;
@@ -5290,7 +5048,21 @@ function initHomeSettings(){
  document.addEventListener("click",e=>{if(!e.target.closest(".home-audio")){panel.classList.remove("open");button.setAttribute("aria-expanded","false");}});
 }
 
-function initMusic(){updateMusicLabel();const toggle=document.getElementById("musicToggle"),volume=document.getElementById("musicVolume"),homeVolume=document.getElementById("homeMusicVolume"),homeButton=document.getElementById("homeVolumeButton"),panel=document.getElementById("homeVolumePanel"),mute=document.getElementById("homeMuteButton");toggle.addEventListener("click",()=>musicOn?stopMusic():startMusic());[volume,homeVolume].forEach(el=>el.addEventListener("input",()=>{musicMuted=false;applyMusicVolume(el.value);}));homeButton.addEventListener("click",()=>{const opening=!panel.classList.contains("open");panel.classList.toggle("open",opening);homeButton.setAttribute("aria-expanded",String(opening));if(opening&&!musicOn)startMusic();});mute.addEventListener("click",()=>toggleMusicMute());document.addEventListener("click",e=>{if(!e.target.closest(".home-audio")){panel.classList.remove("open");homeButton.setAttribute("aria-expanded","false");}});applyMusicVolume(28);window.addEventListener("pagehide",stopMusic);}
+function initMusic(){
+ const $m=id=>document.getElementById(id),toggle=$m("musicToggle"),homeButton=$m("homeVolumeButton"),panel=$m("homeVolumePanel");
+ const want=on=>{musicWanted=on;musicPref("animdleMusic",on?"on":"off");on?startMusic():stopMusic();};
+ const saved=Number(musicPref("animdleVolume"));applyMusicVolume(saved>0&&saved<=100?saved:40);
+ toggle.addEventListener("click",()=>want(!musicOn));
+ [$m("musicVolume"),$m("homeMusicVolume")].forEach(el=>el.addEventListener("input",()=>{musicMuted=false;applyMusicVolume(el.value);musicPref("animdleVolume",el.value);}));
+ homeButton.addEventListener("click",()=>{const opening=!panel.classList.contains("open");panel.classList.toggle("open",opening);homeButton.setAttribute("aria-expanded",String(opening));});
+ $m("homeMuteButton").addEventListener("click",()=>{if(!musicOn){if(musicMuted||musicLevel()===0)toggleMusicMute();want(true);}else toggleMusicMute();});
+ document.addEventListener("click",e=>{if(!e.target.closest(".home-audio")){panel.classList.remove("open");homeButton.setAttribute("aria-expanded","false");}});
+ const firstTouch=e=>{if(musicWanted&&!musicOn&&!e.target.closest?.("#musicToggle"))startMusic();};
+ document.addEventListener("click",firstTouch,true);document.addEventListener("keydown",firstTouch,true);
+ // Quiet while the tab is in the background, back when it returns.
+ document.addEventListener("visibilitychange",()=>{if(!musicOn||!themeAudio)return;if(document.hidden)themeAudio.pause();else themeAudio.play().catch(()=>setMusicOn(false));});
+ if(musicWanted)startMusic();
+}
 
 const animePalettes={"Terraria":["#5fb4ff","#8fe0b0","#26305e"],"Overwatch":["#f39a3c","#8fb8e8","#2a3142"],"Rainbow Six Siege":["#e0b04a","#a9b4c9","#23262f"],"That Time I Got Reincarnated as a Slime":["#3f9be8","#9fe3f2","#22365c"],"The Rising of the Shield Hero":["#e08a5a","#8fb6e8","#2c3558"],"High School DxD":["#d8323c","#e8b6a0","#40222a"],"Monogatari":["#9b78c4","#ee93a2","#2f2740"],"Oregairu":["#1fb8b8","#f3a6b8","#2b3346"],
  "Mushoku Tensei":["#5c8b72","#d4c18a","#263e35"],"Re:Zero":["#6b8ed0","#d7a5c2","#2b304b"],"Sword Art Online":["#4e8dc4","#a5c9e8","#263b56"],
@@ -5604,18 +5376,17 @@ updateHomeCompletionBadges();
 function enterShow(name){
  stopHomeBackdropGallery();
  currentAnime=name;$("anime").value=name;$("activeAnimeName").textContent=name;$("homeScreen").style.display="none";$("gameScreen").style.display="block";
- applyAnimeTheme(currentAnime);updateRaceHeader();updateExtraFactHeader();startRound();resetRound();switchMusicProfile();warmAnimeBackdropCache();lives();loadCastPictures(name);searchMissingPictures(name,true);
+ applyAnimeTheme(currentAnime);updateRaceHeader();updateExtraFactHeader();startRound();resetRound();warmAnimeBackdropCache();lives();loadCastPictures(name);searchMissingPictures(name,true);
  window.scrollTo({top:0,behavior:"smooth"});
 }
 $("backHome").addEventListener("click",()=>{
- silence();$("gameScreen").style.display="none";$("homeScreen").style.display="flex";startHomeBackdropGallery();
+ $("gameScreen").style.display="none";$("homeScreen").style.display="flex";startHomeBackdropGallery();
  window.scrollTo({top:0,behavior:"smooth"});
 });
 $("anime").value=currentAnime;$("activeAnimeName").textContent=currentAnime;updateRaceHeader();updateExtraFactHeader();initHomeSettings();initMusic();lives();startHomeBackdropGallery();
 $("anime").addEventListener("change",()=>{
- currentAnime=$("anime").value;applyAnimeTheme(currentAnime);updateRaceHeader();updateExtraFactHeader();startRound();resetRound();switchMusicProfile();warmAnimeBackdropCache();
+ currentAnime=$("anime").value;applyAnimeTheme(currentAnime);updateRaceHeader();updateExtraFactHeader();startRound();resetRound();warmAnimeBackdropCache();
 });
-// Audio intentionally remains off until the user presses Play.
 </script>
 <script>
 (()=>{
