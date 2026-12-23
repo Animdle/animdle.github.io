@@ -32,7 +32,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 /* start */
 #start{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px 20px 60px;gap:20px}
 #start h1{font-size:clamp(3rem,11vw,7.5rem)}#start h1 span:first-child{color:var(--you)}#start h1 span:last-child{color:var(--them)}
-#start .by{margin-top:-8px;padding:7px 16px;border-radius:99px;background:#0c0b10b8;border:1px solid #f5f1e633;font-weight:600;font-size:clamp(.95rem,2.4vw,1.15rem)}#start .by b{color:var(--you)}
+#start .by{margin-top:-8px;padding:7px 16px;border-radius:99px;background:#0c0b10b8;border:1px solid #f5f1e633;font-weight:600;font-size:clamp(.95rem,2.4vw,1.15rem)}#start .by a{color:var(--you);font-weight:700;text-underline-offset:3px}#start .by a:hover{color:#fff}
 #start p{max-width:46ch;margin:0;color:#d5d0dd;font-size:1.08rem}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 #start small{color:var(--dim);max-width:52ch;font-size:.88rem}
@@ -176,7 +176,7 @@ td.y{color:var(--you)}td.t{color:var(--them)}
 <main>
 <section id="start">
  <h1><span>Mediatok</span> <span>1v1</span></h1>
- <div class="by">Made by creator of <b>Animdle</b></div>
+ <div class="by">Made by creator of <a href="https://animdle.github.io/">Animdle</a></div>
  <p>Two characters. Sixteen categories, from introduction to conclusion. Whoever takes the most wins the match.</p>
  <div class="row"><button class="btn" id="goRandom">Spin the wheel</button><button class="btn alt" id="goPick">Pick my character</button><button class="btn alt" id="goTwo">Pick both characters</button></div>
  <small>Your rival comes off the wheel unless you pick both. Scores are opinions, so go argue about them. Light spoilers in the character lines.</small>
