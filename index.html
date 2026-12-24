@@ -83,6 +83,15 @@ button{border:0;background:var(--accent);color:#101116;padding:11px 16px;font-we
 .date-words i{margin-top:3px;font-size:.88rem;font-weight:600;line-height:1.3;color:#e9ecf1}
 #animeBackdrop{overflow:hidden}
 @media(min-aspect-ratio:4/3){#animeBackdrop img.zoomed{transform:scale(1.32);transform-origin:50% 14%}}
+#hcGlow{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:0;transition:opacity .6s}
+body.hardcore #hcGlow{opacity:1}
+#hcGlow::before,#hcGlow::after{content:"";position:absolute;inset:0}
+#hcGlow::before{border:2px solid #e0303fb0;box-shadow:inset 0 0 18px #ff2b3d40}
+#hcGlow::after{box-shadow:inset 0 0 90px 4px #d3142666;opacity:.45}
+body.hardcore #hcGlow::after{animation:hcPulse 4s ease-in-out infinite}
+@keyframes hcPulse{50%{opacity:1}}
+@media(max-width:620px){#hcGlow::after{box-shadow:inset 0 0 45px 2px #d3142666}}
+@media(prefers-reduced-motion:reduce){body.hardcore #hcGlow::after{animation:none}}
 .hc-box{width:min(560px,100%);margin:18px auto 0;padding:14px 18px;border:1px solid #ff5a6699;border-radius:16px;background:rgba(24,8,12,.86);color:#fff;text-align:center;box-sizing:border-box}
 .hc-box h2{margin:0;font-size:1.15rem}.home-intro .hc-box p{margin:6px 0 0;font-size:.9rem;color:#f0dfe1;text-shadow:none}.hc-box .hc-count{font-size:1.9rem;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
 .hc-bar{height:8px;margin:8px 0 2px;border-radius:9px;background:#ffffff24;overflow:hidden}.hc-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff5a66,#ffd166)}
@@ -95,6 +104,7 @@ body.hardcore .home-show{border-color:#ff5a6666}body.hardcore .home-show.complet
 <body>
 <div id="animeBackdrop" aria-hidden="true"><img id="animeBackdropImage" alt="" decoding="async"><img id="animeBackdropImageAlt" alt="" decoding="async"></div>
 <div id="holidaySnow" aria-hidden="true"></div>
+<div id="hcGlow" aria-hidden="true"></div>
 <div id="holidayFrame" aria-hidden="true"><span class="holiday-corner tl">✦</span><span class="holiday-corner tr">✦</span><span class="holiday-corner bl">✦</span><span class="holiday-corner br">✦</span></div>
 <section id="homeScreen" aria-label="Choose an anime series">
  <div class="home-top"><div class="home-brand">✦ <span>A</span><span>N</span><span>I</span><span>M</span><span>D</span><span>L</span><span>E</span></div><div class="home-audio"><span class="pill">🎄 CHRISTMAS EDITION</span><button id="homeSettingsButton" class="home-settings-button" type="button" aria-expanded="false" aria-controls="homeSettingsPanel">⚙ Settings</button><div id="homeSettingsPanel" class="home-settings-panel" role="group" aria-label="Game settings"><div class="eyebrow">Game settings</div><label class="settings-option" for="snowSetting"><span>Snow effect</span><input id="snowSetting" type="checkbox" checked></label><label class="settings-option" for="heightUnitSetting"><span>Height units</span><select id="heightUnitSetting"><option value="ft">Feet &amp; inches</option><option value="cm">Centimeters (cm)</option></select></label></div><button id="homeVolumeButton" class="home-volume-button" type="button" aria-expanded="false" aria-controls="homeVolumePanel" title="Open music volume controls"><span class="volume-icon" id="homeVolumeIcon" aria-hidden="true">🔊</span><span>Sound</span></button><div id="homeVolumePanel" class="home-volume-panel" role="group" aria-label="Background music volume"><div class="eyebrow" style="margin-bottom:9px">Background music</div><div class="volume-row"><input id="homeMusicVolume" type="range" min="0" max="100" value="40" aria-label="Background music volume"><span id="homeMusicVolumeValue" class="volume-value">40%</span></div><button id="homeMuteButton" class="home-mute-button secondary" type="button" aria-pressed="false">Mute music</button></div></div></div>
