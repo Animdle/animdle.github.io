@@ -83,6 +83,13 @@ button{border:0;background:var(--accent);color:#101116;padding:11px 16px;font-we
 .date-words i{margin-top:3px;font-size:.88rem;font-weight:600;line-height:1.3;color:#e9ecf1}
 #animeBackdrop{overflow:hidden}
 @media(min-aspect-ratio:4/3){#animeBackdrop img.zoomed{transform:scale(1.32);transform-origin:50% 14%}}
+.hc-box{width:min(560px,100%);margin:18px auto 0;padding:14px 18px;border:1px solid #ff5a6699;border-radius:16px;background:rgba(24,8,12,.86);color:#fff;text-align:center;box-sizing:border-box}
+.hc-box h2{margin:0;font-size:1.15rem}.home-intro .hc-box p{margin:6px 0 0;font-size:.9rem;color:#f0dfe1;text-shadow:none}.hc-box .hc-count{font-size:1.9rem;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+.hc-bar{height:8px;margin:8px 0 2px;border-radius:9px;background:#ffffff24;overflow:hidden}.hc-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff5a66,#ffd166)}
+.hc-buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}.hc-go{background:#d92f3f;color:#fff;border:0}.hc-go:hover{background:#ef4353}
+.hc-only{display:none!important}body.hardcore .hc-only{display:inline-block!important}body.hardcore .not-hc,body.hardcore #restart,body.hardcore .refresh-all,body.hardcore .refresh-note{display:none!important}
+body.hardcore .home-show{border-color:#ff5a6666}body.hardcore .home-show.completed{border-color:#e7c46a}body.hardcore.hc-over .home-show{opacity:.5}
+.result .hc-buttons{justify-content:flex-start;clear:both}
 </style>
 </head>
 <body>
@@ -91,7 +98,7 @@ button{border:0;background:var(--accent);color:#101116;padding:11px 16px;font-we
 <div id="holidayFrame" aria-hidden="true"><span class="holiday-corner tl">✦</span><span class="holiday-corner tr">✦</span><span class="holiday-corner bl">✦</span><span class="holiday-corner br">✦</span></div>
 <section id="homeScreen" aria-label="Choose an anime series">
  <div class="home-top"><div class="home-brand">✦ <span>A</span><span>N</span><span>I</span><span>M</span><span>D</span><span>L</span><span>E</span></div><div class="home-audio"><span class="pill">🎄 CHRISTMAS EDITION</span><button id="homeSettingsButton" class="home-settings-button" type="button" aria-expanded="false" aria-controls="homeSettingsPanel">⚙ Settings</button><div id="homeSettingsPanel" class="home-settings-panel" role="group" aria-label="Game settings"><div class="eyebrow">Game settings</div><label class="settings-option" for="snowSetting"><span>Snow effect</span><input id="snowSetting" type="checkbox" checked></label><label class="settings-option" for="heightUnitSetting"><span>Height units</span><select id="heightUnitSetting"><option value="ft">Feet &amp; inches</option><option value="cm">Centimeters (cm)</option></select></label></div><button id="homeVolumeButton" class="home-volume-button" type="button" aria-expanded="false" aria-controls="homeVolumePanel" title="Open music volume controls"><span class="volume-icon" id="homeVolumeIcon" aria-hidden="true">🔊</span><span>Sound</span></button><div id="homeVolumePanel" class="home-volume-panel" role="group" aria-label="Background music volume"><div class="eyebrow" style="margin-bottom:9px">Background music</div><div class="volume-row"><input id="homeMusicVolume" type="range" min="0" max="100" value="40" aria-label="Background music volume"><span id="homeMusicVolumeValue" class="volume-value">40%</span></div><button id="homeMuteButton" class="home-mute-button secondary" type="button" aria-pressed="false">Mute music</button></div></div></div>
- <div class="home-intro"><div class="today-date"></div><h1>Choose your anime.</h1><p>Pick a series to enter its character guessing game. Every show has its own roster and mystery character.</p></div>
+ <div class="home-intro"><div class="today-date"></div><h1>Choose your anime.</h1><p>Pick a series to enter its character guessing game. Every show has its own roster and mystery character.</p><div id="hcBox" class="hc-box" aria-live="polite"></div></div>
  <div class="home-grid" id="homeShowGrid"></div>
 <a class="coming-soon" href="https://animdle.github.io/mediatok/">⚔ Play Mediatok 1v1</a>
 <div class="home-footer credit">Created by PikleBoy</div>
@@ -4434,19 +4441,81 @@ function pickDailyTarget(){
 }
 // Today's character first; once that is finished, coming back gives practice rounds.
 function startRound(){
+ if(hc.on){hcPickTarget();return;}
  checkNewDay(true);roundDay=today;practice=dailyDone.has(currentAnime);
  if(practice)pickRandomTarget();else pickDailyTarget();
 }
 function finishRound(){if(!practice&&roundDay===today)dailyDone.add(currentAnime);}
-function roundLabel(){$("roundTitle").textContent=currentAnime+(practice?" · Practice round":" · Daily puzzle");}
+function roundLabel(){if(hc.on){$("roundTitle").textContent=`${currentAnime} · Hardcore 👑 ${hcCrowns()}/${series.length}`;return;}$("roundTitle").textContent=currentAnime+(practice?" · Practice round":" · Daily puzzle");}
 function checkNewDay(quiet){
  const now=easternDay();if(now===today)return;
  today=now;showDate();dailyDone.clear();completedShows.clear();updateHomeCompletionBadges();
  // Nobody loses a round in progress: an untouched or finished board moves to the new day, others finish first.
- if(quiet!==true&&$("gameScreen").style.display!=="none"&&(finished||guessed.size===0)){startRound();resetRound();}
+ if(quiet!==true&&!hc.on&&$("gameScreen").style.display!=="none"&&(finished||guessed.size===0)){startRound();resetRound();}
 }
 setInterval(checkNewDay,15000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkNewDay();});
+// ---- Hardcore mode: crown every show in one run. One failed show ends it. ----
+// The run is saved after every guess, so leaving or refreshing neither loses it nor resets a bad round.
+const hc={on:false,run:null,best:0,replaying:false};
+try{const saved=JSON.parse(localStorage.getItem("animdleHardcore")||"null");if(saved){hc.run=saved.run||null;hc.best=saved.best||0;}}catch(e){}
+function hcSave(){try{localStorage.setItem("animdleHardcore",JSON.stringify({run:hc.run,best:hc.best}));}catch(e){}}
+const hcCrowns=()=>hc.run?hc.run.crowns.length:0;
+function hcNewRun(){hc.run={crowns:[],answers:{},guesses:{},over:false};hcSave();}
+function hcSetMode(on){
+ hc.on=on;if(on&&!hc.run)hcNewRun();
+ document.body.classList.toggle("hardcore",on);updateHomeCompletionBadges();
+}
+function hcGoHome(){$("backHome").click();}
+function hcPickTarget(){
+ const run=hc.run,saved=characters.find(c=>c.anime===currentAnime&&c.name===run.answers[currentAnime]);
+ if(saved){target=saved;return;}
+ pickRandomTarget();run.answers[currentAnime]=target.name;run.guesses[currentAnime]=[];hcSave();
+}
+function hcReplay(){
+ hc.replaying=true;
+ for(const name of hc.run.guesses[currentAnime]||[]){const c=characters.find(x=>x.anime===currentAnime&&x.name===name);if(c){selected=c;submit();}}
+ hc.replaying=false;
+}
+function hcRoundOver(won){
+ const run=hc.run,total=series.length,end=$("endMessage");
+ if(!hc.replaying){
+  if(won){if(!run.crowns.includes(currentAnime))run.crowns.push(currentAnime);if(run.crowns.length>=total)run.over=run.won=true;}
+  else{run.over=true;run.lostTo={show:currentAnime,name:target.name};}
+  hc.best=Math.max(hc.best,run.crowns.length);hcSave();updateHomeCompletionBadges();roundLabel();
+ }
+ const picture=end.querySelector("img,.char-pic,:scope > *");
+ end.textContent=run.won?`🏆 You beat hardcore mode! All ${total} crowns, zero fails.`
+  :won?`👑 Correct, it was ${target.name}. ${run.crowns.length} of ${total} crowns.`
+  :`💀 Run over. It was ${target.name}. You made it to ${run.crowns.length} of ${total} crowns.`;
+ if(picture)end.prepend(picture);
+ const row=document.createElement("div");row.className="hc-buttons";
+ const add=(text,go,main)=>{const b=document.createElement("button");b.type="button";b.textContent=text;b.className=main?"hc-go":"secondary";b.addEventListener("click",go);row.append(b);};
+ if(run.over)add("Start a new run",()=>{hcNewRun();updateHomeCompletionBadges();hcGoHome();},true);else add("Pick the next show",hcGoHome,true);
+ end.append(row);
+}
+function hcRender(){
+ const box=$("hcBox"),run=hc.run,total=series.length,n=hcCrowns(),live=run&&!run.over&&(n>0||Object.keys(run.guesses).length>0);
+ document.body.classList.toggle("hc-over",hc.on&&!!run?.over);
+ const best=hc.best?` Your best is ${hc.best} of ${total}.`:"";
+ let title="💀 Hardcore mode",text=`Can you get all ${total} crowns without failing once?${best}`,buttons=[[live?`Continue run (👑 ${n}/${total})`:"Start hardcore",()=>{if(run?.over)hcNewRun();hcSetMode(true);},true]];
+ if(hc.on){
+  title=run.won?"🏆 Hardcore beaten":run.over?"💀 Run over":"💀 Hardcore run";
+  text=run.won?`All ${total} crowns, zero fails.`:run.over?`${run.lostTo.name} from ${run.lostTo.show} ended it.${best}`:`Run out of lives or give up on one show and the run is over. Your run saves as you go.${best}`;
+  buttons=[["Leave hardcore",()=>hcSetMode(false)]];
+  if(run.over)buttons.unshift(["Start a new run",()=>{hcNewRun();updateHomeCompletionBadges();},true]);
+ }
+ box.innerHTML=`<h2></h2>${hc.on?`<div class="hc-count">👑 ${n} / ${total}</div><div class="hc-bar"><i style="width:${n/total*100}%"></i></div>`:""}<p></p><div class="hc-buttons"></div>`;
+ box.querySelector("h2").textContent=title;box.querySelector("p").textContent=text;
+ for(const [label,go,main] of buttons){const b=document.createElement("button");b.type="button";b.textContent=label;b.className=main?"hc-go":"secondary";b.addEventListener("click",go);box.querySelector(".hc-buttons").append(b);}
+}
+// Giving up ends a hardcore run, so it takes a second press.
+let hcGiveUpTimer=0;
+function hcGiveUpReset(){clearTimeout(hcGiveUpTimer);hcGiveUpTimer=0;$("giveUp").textContent=hc.on?"Give up (ends the run)":"Give up / reveal answer";}
+function hcGiveUpCheck(){
+ if(!hc.on||hcGiveUpTimer)return true;
+ $("giveUp").textContent="Sure? Press again to end the run";hcGiveUpTimer=setTimeout(hcGiveUpReset,4000);return false;
+}
 function lives(){ $("lives").textContent=`❤️ ${attempts}`; const rule=$("lifeRule");if(rule)rule.textContent=maxLivesForAnime(); }
 function candidates(q){
  const n=norm(q);
@@ -4963,8 +5032,9 @@ function submit(){
  const c=selected;
  if(guessed.has(c.name))return;
  guessed.add(c.name);addGuess(c);
+ if(hc.on&&!hc.replaying){hc.run.guesses[currentAnime]=[...guessed];hcSave();}
  if(c.name===target.name){
-  finished=true;if(roundDay===today)markShowCompletedToday(currentAnime);launchConfetti();$("endMessage").className="result win";$("endMessage").textContent=`🎉 Correct! The mystery character was ${target.name}. You solved it in ${guessed.size} guess${guessed.size===1?"":"es"}!`;$("endMessage").prepend(characterPicture(target,true));
+  finished=true;if(!hc.on&&roundDay===today)markShowCompletedToday(currentAnime);if(!hc.replaying)launchConfetti();$("endMessage").className="result win";$("endMessage").textContent=`🎉 Correct! The mystery character was ${target.name}. You solved it in ${guessed.size} guess${guessed.size===1?"":"es"}!`;$("endMessage").prepend(characterPicture(target,true));
   $("message").textContent="All comparison categories matched. Puzzle complete.";
  }else{
   attempts=Math.max(0,attempts-1);wrongGuesses++;lives();
@@ -4973,7 +5043,7 @@ function submit(){
   if(attempts===0){finished=true;$("endMessage").className="result lose";$("endMessage").textContent=`No guesses remaining. The mystery character was ${target.name}. Come back tomorrow for the next one, or start a practice round.`;$("endMessage").prepend(characterPicture(target,true));}
  }
  selected=null;$("characterInput").value="";$("submitGuess").disabled=true;$("suggestions").classList.remove("open");
- if(finished){finishRound();$("characterInput").disabled=true;$("submitGuess").disabled=true;$("giveUp").disabled=true}
+ if(finished){if(hc.on)hcRoundOver(c.name===target.name);else finishRound();$("characterInput").disabled=true;$("submitGuess").disabled=true;$("giveUp").disabled=true}
 }
 $("characterInput").addEventListener("input",()=>{selected=null;$("submitGuess").disabled=true;renderSuggestions();$("message").textContent="Choose a character from the scrollable suggestions."});
 $("characterInput").addEventListener("focus",renderSuggestions);
@@ -4986,10 +5056,11 @@ $("characterInput").addEventListener("keydown",e=>{
  else if(e.key==="Escape")box.classList.remove("open");
 });
 $("submitGuess").addEventListener("click",submit);
-$("giveUp").addEventListener("click",()=>{if(finished)return;finished=true;finishRound();selected=null;$("suggestions").classList.remove("open");$("characterInput").disabled=true;$("submitGuess").disabled=true;$("giveUp").disabled=true;$("endMessage").className="result lose";$("endMessage").textContent=`You gave up. The mystery character was ${target.name}. Come back tomorrow for the next one, or start a practice round.`;$("endMessage").prepend(characterPicture(target,true));$("message").textContent="Answer revealed.";});
+$("giveUp").addEventListener("click",()=>{if(finished||!hcGiveUpCheck())return;hcGiveUpReset();finished=true;if(!hc.on)finishRound();selected=null;$("suggestions").classList.remove("open");$("characterInput").disabled=true;$("submitGuess").disabled=true;$("giveUp").disabled=true;$("endMessage").className="result lose";$("endMessage").textContent=`You gave up. The mystery character was ${target.name}. Come back tomorrow for the next one, or start a practice round.`;$("endMessage").prepend(characterPicture(target,true));$("message").textContent="Answer revealed.";if(hc.on)hcRoundOver(false);});
 $("clearGuess").addEventListener("click",()=>{selected=null;$("characterInput").value="";$("submitGuess").disabled=true;$("suggestions").classList.remove("open");$("characterInput").focus()});
 document.addEventListener("click",e=>{if(!e.target.closest(".selector"))$("suggestions").classList.remove("open")});
 $("restart").addEventListener("click",()=>{
+ if(hc.on)return;
  attempts=maxLivesForAnime();wrongGuesses=0;finished=false;selected=null;guessed.clear();practice=true;pickRandomTarget();roundLabel();lives();$("hint").classList.add("hidden");$("hint").textContent="";
  $("history").innerHTML='<tr><td colspan="9" style="color:#a8b4ca;text-align:center;padding:22px">Your guesses will appear here.</td></tr>';
  $("endMessage").className="result hidden";$("endMessage").textContent="";
@@ -5002,7 +5073,8 @@ function resetRound(){
  $("endMessage").className="result hidden";$("endMessage").textContent="";
  $("message").textContent="Choose a character from the suggestions, then submit. You cannot submit individual facts.";
  $("characterInput").disabled=false;$("characterInput").value="";$("submitGuess").disabled=true;$("giveUp").disabled=false;$("suggestions").classList.remove("open");
- roundLabel();
+ roundLabel();hcGiveUpReset();
+ if(hc.on)hcReplay();
 }
 // ---------- Music: one song everywhere, on the home screen and in every show ----------
 // Browsers only allow sound after a tap or key press, so it starts on the first one.
@@ -5358,9 +5430,9 @@ const homeShowCards=new Map();
 // Crowns last for this visit only: none when the page opens, and a show earns one
 // when it is completed. Nothing is saved, so a refresh starts clean.
 const completedShows=new Set();
-function isShowCompletedToday(name){return completedShows.has(name);}
+function isShowCompletedToday(name){return hc.on?hc.run.crowns.includes(name):completedShows.has(name);}
 function markShowCompletedToday(name){completedShows.add(name);updateHomeCompletionBadges();}
-function updateHomeCompletionBadges(){homeShowCards.forEach((card,name)=>{const completed=isShowCompletedToday(name);card.classList.toggle("completed",completed);let crown=card.querySelector(".completion-crown");if(completed&&!crown){crown=document.createElement("span");crown.className="completion-crown";crown.textContent="👑";crown.setAttribute("aria-label","Completed");card.append(crown);}else if(!completed&&crown)crown.remove();});}
+function updateHomeCompletionBadges(){hcRender();homeShowCards.forEach((card,name)=>{const completed=isShowCompletedToday(name);card.classList.toggle("completed",completed);let crown=card.querySelector(".completion-crown");if(completed&&!crown){crown=document.createElement("span");crown.className="completion-crown";crown.textContent="👑";crown.setAttribute("aria-label","Completed");card.append(crown);}else if(!completed&&crown)crown.remove();});}
 series.forEach(name=>{
  const card=document.createElement("button");card.type="button";card.className="home-show";
  // Mouse and keyboard only: on a phone there is no hover, and a tap opens the show.
@@ -5374,6 +5446,7 @@ series.forEach(name=>{
 });
 updateHomeCompletionBadges();
 function enterShow(name){
+ if(hc.on&&hc.run.over){$("hcBox").scrollIntoView({block:"center",behavior:"smooth"});return;}
  stopHomeBackdropGallery();
  currentAnime=name;$("anime").value=name;$("activeAnimeName").textContent=name;$("homeScreen").style.display="none";$("gameScreen").style.display="block";
  applyAnimeTheme(currentAnime);updateRaceHeader();updateExtraFactHeader();startRound();resetRound();warmAnimeBackdropCache();lives();loadCastPictures(name);searchMissingPictures(name,true);
